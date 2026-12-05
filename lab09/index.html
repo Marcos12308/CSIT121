@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Directory</title>
+
+    <style>
+        body {
+            background-color: white;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: orange;
+        }
+
+        button {
+            background-color: darkorange;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 20px auto;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        th {
+            background-color: orange;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: white;
+        }
+
+        img {
+            width: 300px;
+            max-width: 90%;
+            margin: 10px;
+        }
+    </style>
+
+    <script>
+        function toggleEmployeeData() {
+            var table = document.getElementById("employeeTable");
+            var button = document.getElementById("employeeButton");
+
+            if (table.style.display == "table") {
+                table.style.display = "none";
+                button.textContent = "Get Employee Data";
+            } else {
+                loadXMLDoc();
+            }
+        }
+
+        function loadXMLDoc() {
+            var xmlhttp = new XMLHttpRequest();
+
+            xmlhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    empDetails(this);
+
+                    document.getElementById("employeeButton").textContent =
+                        "Close Employee Data";
+
+                    document.getElementById("message").textContent = "";
+                }
+            };
+
+            xmlhttp.open("GET", "employee.xml", true);
+            xmlhttp.send();
+        }
+
+        function empDetails(xml) {
+            var xmlDoc = xml.responseXML;
+            var employees = xmlDoc.getElementsByTagName("employee");
+
+            var table = "<tr>";
+            table += "<th>ID</th>";
+            table += "<th>First Name</th>";
+            table += "<th>Last Name</th>";
+            table += "<th>Title</th>";
+            table += "<th>Division</th>";
+            table += "<th>Building</th>";
+            table += "<th>Room</th>";
+            table += "</tr>";
+
+            for (var i = 0; i < employees.length; i++) {
+                table += "<tr>";
+
+                table += "<td>" + employees[i].getAttribute("id") + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("firstname")[0].textContent + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("lastname")[0].textContent + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("title")[0].textContent + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("division")[0].textContent + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("building")[0].textContent + "</td>";
+                table += "<td>" + employees[i].getElementsByTagName("room")[0].textContent + "</td>";
+
+                table += "</tr>";
+            }
+
+            document.getElementById("employeeTable").innerHTML = table;
+            document.getElementById("employeeTable").style.display = "table";
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>Employee Directory</h1>
+
+    <p>Click button to view employee information</p>
+
+    <button id="employeeButton" type="button" onclick="toggleEmployeeData()">
+        Get Employee Data
+    </button>
+
+    <p id="message"></p>
+
+    <table id="employeeTable" style="display: none;"></table>
+
+    <h2>AI Assistance screenshots</h2>
+
+    <p>
+        I used ChatGPT to help me understand how to create a JavaScript
+        toggle that displays and hides the employee table. It gave me
+        an example and explained what each part of the code does.
+        I also answered questions to check my understanding.
+    </p>
+
+    <img src="images/aiscreenshot1.jpg"
+         alt="Screenshot of ChatGPT explaining JavaScript">
+
+    <img src="images/aiscreenshot2.jpg"
+         alt="Screenshot of ChatGPT explaining the toggle function">
+
+    <img src="images/aiscreenshot3.jpg"
+         alt="Screenshot of ChatGPT asking a JavaScript question">
+
+</body>
+
+</html>
